@@ -56,6 +56,12 @@ Jika `P` adalah jumlah ratu terkunci, `T` jumlah kandidat yang dicoba selama pen
 
 Jika sejak awal hanya ada satu atau dua baris kosong, solver menyelesaikannya langsung. Untuk dua baris, kedua penempatan akan berkonflik secara diagonal jika jarak dua kolom yang tersisa sama dengan jarak kedua baris. Jika ada setidaknya lima baris kosong dan papan berisi ratu terkunci, solver membandingkan hasil kali jumlah kandidat pada dua baris kosong pertama dari tiap ujung papan. Pencarian dimulai dari ujung dengan perkiraan cabang lebih sedikit. Jika perkiraannya sama, pencarian dimulai dari atas. Batas kompleksitasnya tetap sama dengan v1.
 
+## Pre-placed v3
+
+[Preplaced/preplaced-v3.cpp](Preplaced/preplaced-v3.cpp) menggunakan urutan pencarian dan pemangkasan yang sama dengan v2. Solver hanya menginisialisasi slot baris yang benar-benar dipakai. Posisi ratu terkunci diisi saat validasi, sedangkan posisi lainnya diisi oleh pencarian sebelum solusi disimpan.
+
+Untuk papan kosong, kapasitas awal hasil diambil dari konstanta bilangan yang dikemas. Nilai kapasitasnya sama seperti v2, dan solver tetap menghitung semua solusi melalui pencarian. Perubahan ini mengurangi data statis dan penulisan ke stack.
+
 ## Menjalankan dan mengunggah solver
 
 Jalankan dari root repo pada macOS dengan Emscripten yang sudah terpasang.
@@ -66,7 +72,7 @@ npm run build:solvers -- --native
 npm run dev
 ```
 
-Di tester, pilih kasus **Normal** dan solver **normal-v1**, **normal-v2**, atau **normal-v3** di grup **Submissions/Normal**. Untuk kasus **Pre-placed**, pilih **preplaced-v1** atau **preplaced-v2** di grup **Submissions/Preplaced**. Untuk kasus **Walled**, pilih **walled-v1**, **walled-v2**, **walled-v3**, atau **walled-v4** di grup **Submissions/Walled**. Klik **Apply changes** setelah mengubah papan, lalu klik **Run**.
+Di tester, pilih kasus **Normal** dan solver **normal-v1**, **normal-v2**, atau **normal-v3** di grup **Submissions/Normal**. Untuk kasus **Pre-placed**, pilih **preplaced-v1**, **preplaced-v2**, atau **preplaced-v3** di grup **Submissions/Preplaced**. Untuk kasus **Walled**, pilih **walled-v1**, **walled-v2**, **walled-v3**, atau **walled-v4** di grup **Submissions/Walled**. Klik **Apply changes** setelah mengubah papan, lalu klik **Run**.
 
 Untuk leaderboard, pilih kategori yang sesuai dengan solver, lalu unggah satu file `.cpp`.
 
